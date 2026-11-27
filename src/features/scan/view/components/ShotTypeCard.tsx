@@ -54,6 +54,7 @@ export const ShotTypeCard: React.FC<ShotTypeCardProps> = ({
                 width: 48,
                 height: 48,
                 tintColor: isSingle ? theme.colors.card : undefined,
+                opacity: isSingle ? 1 : 0.5,
               }}
               resizeMode="contain"
             />
@@ -90,6 +91,7 @@ export const ShotTypeCard: React.FC<ShotTypeCardProps> = ({
                 width: 36,
                 height: 36,
                 tintColor: isTriple ? theme.colors.card : undefined,
+                opacity: isTriple ? 1 : 0.5,
               }}
               resizeMode="contain"
             />
@@ -99,6 +101,7 @@ export const ShotTypeCard: React.FC<ShotTypeCardProps> = ({
                 width: 36,
                 height: 36,
                 tintColor: isTriple ? theme.colors.card : undefined,
+                opacity: isTriple ? 1 : 0.5,
               }}
               resizeMode="contain"
             />
@@ -108,6 +111,7 @@ export const ShotTypeCard: React.FC<ShotTypeCardProps> = ({
                 width: 36,
                 height: 36,
                 tintColor: isTriple ? theme.colors.card : undefined,
+                opacity: isTriple ? 1 : 0.5,
               }}
               resizeMode="contain"
             />

@@ -287,7 +287,7 @@ export function LibraryPage() {
 
   return (
     <View className="flex-1 bg-transparent">
-      <View className="flex-row items-center justify-center gap-16 px-5 pb-2 pt-1">
+      <View className="flex-row items-center justify-center gap-16 px-5 pb-2 pt-0">
         <Pressable
           accessibilityRole="tab"
           accessibilityState={{ selected: activeTab === 'ingredients' }}
@@ -298,16 +298,14 @@ export function LibraryPage() {
             setSelectedIngredientId(null);
             setActiveTab('ingredients');
           }}
-          className={`rounded-badge px-4 py-1 ${
-            activeTab === 'ingredients' ? 'bg-secondary' : 'bg-transparent'
-          }`}
+          className={`rounded-badge px-4 py-1 ${activeTab === 'ingredients' ? 'bg-secondary' : 'bg-transparent'
+            }`}
         >
           <Text
-            className={`text-label ${
-              activeTab === 'ingredients'
+            className={`text-label ${activeTab === 'ingredients'
                 ? 'font-sans-semibold text-neutral-white'
                 : 'font-sans text-neutral-white'
-            }`}
+              }`}
           >
             Ingredients
           </Text>
@@ -320,16 +318,14 @@ export function LibraryPage() {
             setSelectedIngredientId(null);
             setActiveTab('products');
           }}
-          className={`rounded-badge px-4 py-1 ${
-            activeTab === 'products' ? 'bg-secondary' : 'bg-transparent'
-          }`}
+          className={`rounded-badge px-4 py-1 ${activeTab === 'products' ? 'bg-secondary' : 'bg-transparent'
+            }`}
         >
           <Text
-            className={`text-label ${
-              activeTab === 'products'
+            className={`text-label ${activeTab === 'products'
                 ? 'font-sans-semibold text-neutral-white'
                 : 'font-sans text-neutral-white'
-            }`}
+              }`}
           >
             Products
           </Text>

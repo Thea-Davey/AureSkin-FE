@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { fetchLatestAnalysis, fetchTodayRoutine, fetchArticles } from '../model/home_api';
 import { STATIC_FAQS, SKIN_TEST_GUIDANCE } from '../model/home_faqs';
 import { LatestAnalysis, RoutineStep, Article, FAQ } from '../model/home_types';
+import { isArticleVisible } from '@/shared/storage/catalogStorage';
 
 export function useHome() {
   const queryClient = useQueryClient();
@@ -55,6 +56,7 @@ export function useHome() {
     queryKey: ['articles'],
     queryFn: fetchArticles,
     staleTime: 1000 * 60 * 60 * 24, // 24 hours
+    select: (data) => data.filter((a) => isArticleVisible(a.id)),
   });
 
   // Pull-to-refresh with fail-safe spinner dismiss

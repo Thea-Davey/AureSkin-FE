@@ -10,6 +10,11 @@ interface AppState {
   openScanOverlay: () => void;
   closeScanOverlay: () => void;
   toggleScanOverlay: () => void;
+
+  isServerConfigOpen: boolean;
+  openServerConfig: () => void;
+  closeServerConfig: () => void;
+  toggleServerConfig: () => void;
 }
 
 export const useAppStore = create<AppState>((set) => ({
@@ -22,4 +27,9 @@ export const useAppStore = create<AppState>((set) => ({
   openScanOverlay: () => set({ isScanOverlayOpen: true }),
   closeScanOverlay: () => set({ isScanOverlayOpen: false }),
   toggleScanOverlay: () => set((state) => ({ isScanOverlayOpen: !state.isScanOverlayOpen })),
+
+  isServerConfigOpen: false,
+  openServerConfig: () => set({ isServerConfigOpen: true }),
+  closeServerConfig: () => set({ isServerConfigOpen: false }),
+  toggleServerConfig: () => set((state) => ({ isServerConfigOpen: !state.isServerConfigOpen })),
 }));

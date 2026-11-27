@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { ModalHeader } from '@/shared/components/ModalHeader';
 import { theme } from '@/shared/theme';
+import { useAppStore } from '@/shared/store/appStore';
 import { useHelp } from '../viewmodel/useHelp';
 import { QuickGuideCard } from './components/QuickGuideCard';
 import { DiagnosticCard } from './components/DiagnosticCard';
@@ -28,7 +29,10 @@ export function HelpPage() {
 
   return (
     <View className="flex-1 bg-background">
-      <ModalHeader title="Help & Support" />
+      <ModalHeader
+        title="Help & Support"
+        onTitlePress={() => useAppStore.getState().openServerConfig()}
+      />
 
       {isLoading || !helpData ? (
         <View className="flex-1 items-center justify-center">

@@ -10,6 +10,7 @@ import { BackendNotifDialog } from '../shared/components/BackendNotifDialog';
 import { useBackendStatusStore } from '../shared/store/backendStatusStore';
 import { BackendUpdateDialog } from '../shared/components/BackendUpdateDialog';
 import { useBackendUpdateStore } from '../shared/store/backendUpdateStore';
+import { ServerConfigModal } from '../shared/components/ServerConfigModal';
 
 // Silence development-only navigation registration warnings
 LogBox.ignoreLogs([
@@ -149,6 +150,8 @@ export default function RootLayout() {
         onReload={handleReloadApp}
         onClose={handleDismissUpdate}
       />
+      {/* Global Server Configuration Modal for Live Hotspot Presentation */}
+      <ServerConfigModal />
     </QueryClientProvider>
   );
 }

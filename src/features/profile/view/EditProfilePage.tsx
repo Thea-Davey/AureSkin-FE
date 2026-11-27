@@ -220,9 +220,8 @@ export function EditProfilePage() {
                   className={`${inputStyle} flex-row items-center justify-between`}
                 >
                   <Text
-                    className={`text-body-sm font-sans ${
-                      profile.draft.gender ? 'text-text' : 'text-muted'
-                    }`}
+                    className={`text-body-sm font-sans ${profile.draft.gender ? 'text-text' : 'text-muted'
+                      }`}
                   >
                     {profile.draft.gender || 'Select Gender'}
                   </Text>
@@ -246,16 +245,14 @@ export function EditProfilePage() {
                             profile.actions.updateDraft({ gender: option });
                             setIsGenderDropdownOpen(false);
                           }}
-                          className={`flex-row items-center justify-between px-4 py-3 border-b border-border/40 active:bg-primary/10 ${
-                            isSelected ? 'bg-primary/15' : 'bg-card'
-                          }`}
+                          className={`flex-row items-center justify-between px-4 py-3 border-b border-border/40 active:bg-primary/10 ${isSelected ? 'bg-primary/15' : 'bg-card'
+                            }`}
                         >
                           <Text
-                            className={`text-body-sm ${
-                              isSelected
+                            className={`text-body-sm ${isSelected
                                 ? 'font-sans-bold text-primary'
                                 : 'font-sans text-text'
-                            }`}
+                              }`}
                           >
                             {option}
                           </Text>
@@ -324,18 +321,16 @@ export function EditProfilePage() {
                     accessibilityRole="button"
                     accessibilityLabel="Not Pregnant"
                     onPress={() => profile.actions.setIsPregnant(false)}
-                    className={`flex-1 flex-row items-center justify-center rounded-badge py-2.5 border ${
-                      !profile.draft.isPregnant
+                    className={`flex-1 flex-row items-center justify-center rounded-badge py-2.5 border ${!profile.draft.isPregnant
                         ? 'border-primary bg-primary'
                         : 'border-border/80 bg-neutral-offwhite'
-                    }`}
+                      }`}
                   >
                     <Text
-                      className={`text-caption ${
-                        !profile.draft.isPregnant
+                      className={`text-caption ${!profile.draft.isPregnant
                           ? 'font-sans-bold text-neutral-white'
                           : 'font-sans-medium text-text'
-                      }`}
+                        }`}
                     >
                       No
                     </Text>
@@ -345,18 +340,16 @@ export function EditProfilePage() {
                     accessibilityRole="button"
                     accessibilityLabel="Pregnant"
                     onPress={() => profile.actions.setIsPregnant(true)}
-                    className={`flex-1 flex-row items-center justify-center rounded-badge py-2.5 border ${
-                      profile.draft.isPregnant
+                    className={`flex-1 flex-row items-center justify-center rounded-badge py-2.5 border ${profile.draft.isPregnant
                         ? 'border-primary bg-primary'
                         : 'border-border/80 bg-neutral-offwhite'
-                    }`}
+                      }`}
                   >
                     <Text
-                      className={`text-caption ${
-                        profile.draft.isPregnant
+                      className={`text-caption ${profile.draft.isPregnant
                           ? 'font-sans-bold text-neutral-white'
                           : 'font-sans-medium text-text'
-                      }`}
+                        }`}
                     >
                       Yes (Pregnant)
                     </Text>

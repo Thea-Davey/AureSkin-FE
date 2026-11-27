@@ -5,6 +5,7 @@ import {
   getCachedArticles,
   saveCachedArticles,
   isMockCatalogItemId,
+  isArticleVisible,
 } from '../../../shared/storage/catalogStorage';
 import { LatestAnalysis, RoutineStep, Article } from './home_types';
 import { MOCK_LATEST_ANALYSIS, MOCK_ROUTINE_STEPS, MOCK_ARTICLES } from './home_mock';
@@ -95,7 +96,7 @@ export async function fetchTodayRoutine(timePeriod: string): Promise<RoutineStep
  */
 export async function fetchArticles(): Promise<Article[]> {
   if (isMockEnabled('home')) {
-    return MOCK_ARTICLES;
+    return MOCK_ARTICLES.filter((a) => isArticleVisible(a.id));
   }
 
   try {
@@ -142,7 +143,9 @@ export async function fetchArticles(): Promise<Article[]> {
     }
 
     if (rawData && rawData.length > 0) {
-      const articles: Article[] = rawData.map((item: Record<string, unknown>, idx: number) => ({
+      const articles: Article[] = rawData
+        .filter((item) => isArticleVisible(String(item.id ?? '')))
+        .map((item: Record<string, unknown>, idx: number) => ({
         id: String(item.id ?? `article-${idx}`),
         title: String(item.title ?? item.name ?? item.headline ?? 'Untitled Article'),
         summary: String(item.summary ?? item.description ?? item.content ?? item.snippet ?? ''),
@@ -173,14 +176,14 @@ export async function fetchArticles(): Promise<Article[]> {
 
     const cached = await getCachedArticles();
     if (cached && cached.length > 0 && !cached.some((a) => isMockCatalogItemId(a?.id))) {
-      return cached;
+      return cached.filter((a) => isArticleVisible(a?.id));
     }
     return [];
   } catch (err) {
     console.warn('[HomeApi] Unexpected error fetching articles:', err);
     const cached = await getCachedArticles();
     if (cached && cached.length > 0 && !cached.some((a) => isMockCatalogItemId(a?.id))) {
-      return cached;
+      return cached.filter((a) => isArticleVisible(a?.id));
     }
     return [];
   }

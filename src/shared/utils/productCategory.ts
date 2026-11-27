@@ -16,6 +16,13 @@ export const PRODUCT_CATEGORY_IMAGES: Record<string, number> = {
   'serum & treatment': require('../../../assets/images/library_serum&treatment.png'),
   'serums & treatments': require('../../../assets/images/library_serum&treatment.png'),
   'serum / treatment': require('../../../assets/images/library_serum&treatment.png'),
+  'serums / treatments': require('../../../assets/images/library_serum&treatment.png'),
+  'treatment / serum': require('../../../assets/images/library_serum&treatment.png'),
+  'treatments / serums': require('../../../assets/images/library_serum&treatment.png'),
+  'treatment & serum': require('../../../assets/images/library_serum&treatment.png'),
+  'treatments & serums': require('../../../assets/images/library_serum&treatment.png'),
+  'serum/treatment': require('../../../assets/images/library_serum&treatment.png'),
+  'treatment/serum': require('../../../assets/images/library_serum&treatment.png'),
   treatment: require('../../../assets/images/library_serum&treatment.png'),
   treatments: require('../../../assets/images/library_serum&treatment.png'),
   moisturizer: require('../../../assets/images/library_moisturizer.png'),
@@ -55,8 +62,38 @@ export function toCanonicalCategory(category: string | null | undefined): Produc
     case 'serum & treatment':
     case 'serums & treatments':
     case 'serum / treatment':
+    case 'serums / treatments':
+    case 'treatment / serum':
+    case 'treatments / serums':
+    case 'treatment & serum':
+    case 'treatments & serums':
+    case 'serum/treatment':
+    case 'treatment/serum':
       return 'serum';
     default:
+      if (
+        normalized.includes('serum') ||
+        normalized.includes('treatment') ||
+        normalized.includes('ampoule')
+      ) {
+        return 'serum';
+      }
+      if (normalized.includes('cleanse')) {
+        return 'cleanser';
+      }
+      if (normalized.includes('toner')) {
+        return 'toner';
+      }
+      if (normalized.includes('moistur')) {
+        return 'moisturizer';
+      }
+      if (
+        normalized.includes('sunscreen') ||
+        normalized.includes('sun') ||
+        normalized.includes('spf')
+      ) {
+        return 'sunscreen';
+      }
       return 'other';
   }
 }

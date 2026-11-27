@@ -8,6 +8,10 @@ import { CalendarDays, MoreHorizontal, UserRound } from 'lucide-react-native';
 import { Pressable, Text, View, Image as RNImage } from 'react-native';
 import { HistoryEntry } from '../../model/history_types';
 
+const frontFaceImg = require('@/assets/images/front-face.png');
+const leftFaceImg = require('@/assets/images/left-face.png');
+const rightFaceImg = require('@/assets/images/right-face.png');
+
 interface HistoryListItemProps {
   entry: HistoryEntry;
   onPress: () => void;
@@ -27,6 +31,7 @@ export function HistoryListItem({ entry, onPress, onMorePress }: HistoryListItem
   const healthScore = Math.max(0, Math.min(100, Math.round(entry.health_score)));
   const visibleConditions = entry.conditions.slice(0, 2);
   const extraConditionCount = Math.max(0, entry.conditions.length - visibleConditions.length);
+  const isTripleShot = entry.shot_type === 'triple' || Boolean(entry.image_urls?.left || entry.image_urls?.right);
 
   const cleanImageUrl = (entry.image_url || '').trim().replace(/\?$/, '');
 
@@ -59,7 +64,7 @@ export function HistoryListItem({ entry, onPress, onMorePress }: HistoryListItem
       className="mb-3 min-h-28 flex-row items-center p-3"
     >
       {/* ── COL 1: IMAGE ── */}
-      <View className="h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-card bg-secondary/15">
+      <View className="relative h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-card bg-secondary/15">
         {cleanImageUrl && !imageFailed ? (
           !useRNImage ? (
             <Image
@@ -84,6 +89,39 @@ export function HistoryListItem({ entry, onPress, onMorePress }: HistoryListItem
         ) : (
           <UserRound size={32} color={theme.colors.muted} />
         )}
+
+        {/* Shot Type Indicator (Bottom Left) */}
+        <View
+          style={{ backgroundColor: 'rgba(255, 255, 255, 0.45)', gap: 2 }}
+          className="absolute bottom-1.5 left-1.5 flex-row items-center gap-0 rounded-badge px-0.5 py-0.3"
+          accessibilityLabel={isTripleShot ? 'Triple shot scan' : 'Single shot scan'}
+        >
+          {isTripleShot ? (
+            <>
+              <RNImage
+                source={leftFaceImg}
+                style={{ width: 20, height: 20, tintColor: theme.colors.white }}
+                resizeMode="contain"
+              />
+              <RNImage
+                source={frontFaceImg}
+                style={{ width: 20, height: 20, tintColor: theme.colors.white }}
+                resizeMode="contain"
+              />
+              <RNImage
+                source={rightFaceImg}
+                style={{ width: 20, height: 20, tintColor: theme.colors.white }}
+                resizeMode="contain"
+              />
+            </>
+          ) : (
+            <RNImage
+              source={frontFaceImg}
+              style={{ width: 20, height: 20, tintColor: theme.colors.white }}
+              resizeMode="contain"
+            />
+          )}
+        </View>
       </View>
 
       {/* ── COL 2: [ROW 1: date + health score + 3 dot menu] [ROW 2: skin type + skin condition/s] ── */}

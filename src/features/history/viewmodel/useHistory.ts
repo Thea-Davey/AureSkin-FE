@@ -1,10 +1,20 @@
 import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAuthStore } from '../../../shared/store/authStore';
 import { getCachedHistory, saveCachedHistory } from '../../../shared/storage/catalogStorage';
+import { getHealthScoreTier, HealthScoreTier } from '../../../shared/components/HealthScoreBadge';
 import { deleteHistoryEntry, fetchHistoryPage } from '../model/history_api';
-import { HistoryEntry, HistoryFilters } from '../model/history_types';
+import {
+  CustomDateRange,
+  HistoryEntry,
+  HistoryFilters,
+  JourneyScanPoint,
+  JourneyTimeRange,
+} from '../model/history_types';
+
+const JOURNEY_STORAGE_KEY = '@aureskin_history_journey_visible';
 
 const PAGE_SIZE = 20;
 
@@ -33,6 +43,24 @@ export function useHistory() {
   const [filters, setFilters] = useState<HistoryFilters>(EMPTY_FILTERS);
   const [isFilterSheetVisible, setFilterSheetVisible] = useState(false);
   const [selectedEntryId, setSelectedEntryId] = useState<string | null>(null);
+
+  // Skin Health Journey States (defaults to toggled off initially)
+  const [isJourneyVisible, setIsJourneyVisible] = useState<boolean>(false);
+  const [journeyTimeRange, setJourneyTimeRange] = useState<JourneyTimeRange>('month');
+  const [journeyCustomRange, setJourneyCustomRange] = useState<CustomDateRange>({
+    startDate: null,
+    endDate: null,
+  });
+  const [selectedGraphPointId, setSelectedGraphPointId] = useState<string | null>(null);
+
+  // Load journey toggle preference from persistent storage
+  useEffect(() => {
+    void AsyncStorage.getItem(JOURNEY_STORAGE_KEY).then((stored) => {
+      if (stored !== null) {
+        setIsJourneyVisible(stored === 'true');
+      }
+    });
+  }, []);
 
   const historyQuery = useInfiniteQuery({
     queryKey: ['history', 'list', userId],
@@ -149,6 +177,81 @@ export function useHistory() {
     deleteMutation.mutate(id);
   };
 
+  // Toggle journey visibility and persist to AsyncStorage
+  const toggleJourneyVisibility = (visible?: boolean) => {
+    setIsJourneyVisible((prev) => {
+      const next = typeof visible === 'boolean' ? visible : !prev;
+      void AsyncStorage.setItem(JOURNEY_STORAGE_KEY, String(next));
+      return next;
+    });
+  };
+
+  // Derive chronological journey data points based on journeyTimeRange
+  const journeyPoints = useMemo<JourneyScanPoint[]>(() => {
+    if (!entries || entries.length === 0) return [];
+
+    const latestEntryTime = new Date(entries[0].created_at).getTime();
+    const now = Date.now();
+    // Anchor to latest scan if all scans are historical (> 30 days old), else now
+    const anchorTime = Math.abs(now - latestEntryTime) > 30 * 86400000 ? latestEntryTime : now;
+
+    const filtered = entries.filter((entry) => {
+      const entryTime = new Date(entry.created_at).getTime();
+      if (isNaN(entryTime)) return false;
+
+      if (journeyTimeRange === 'week') {
+        return entryTime >= anchorTime - 7 * 86400000 && entryTime <= anchorTime + 86400000;
+      }
+      if (journeyTimeRange === 'month') {
+        return entryTime >= anchorTime - 30 * 86400000 && entryTime <= anchorTime + 86400000;
+      }
+      if (journeyTimeRange === 'year') {
+        return entryTime >= anchorTime - 365 * 86400000 && entryTime <= anchorTime + 86400000;
+      }
+      if (journeyTimeRange === 'custom') {
+        const dateStr = entry.created_at.slice(0, 10);
+        const matchStart = !journeyCustomRange.startDate || dateStr >= journeyCustomRange.startDate;
+        const matchEnd = !journeyCustomRange.endDate || dateStr <= journeyCustomRange.endDate;
+        return matchStart && matchEnd;
+      }
+      return true;
+    });
+
+    // Sort chronologically ascending (oldest first -> newest last) so the graph renders left to right
+    return filtered
+      .map((entry) => {
+        const d = new Date(entry.created_at);
+        const formattedDate = isNaN(d.getTime())
+          ? entry.created_at
+          : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        const day = isNaN(d.getTime()) ? '' : String(d.getDate());
+        const month = isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-US', { month: 'short' });
+
+        return {
+          id: entry.id,
+          date: entry.created_at,
+          formattedDate,
+          numericDate: d.getTime(),
+          healthScore: Math.round(entry.health_score ?? 0),
+          skinType: entry.skin_type,
+          conditions: Array.isArray(entry.conditions) ? entry.conditions : [],
+          day,
+          month,
+        };
+      })
+      .sort((a, b) => a.numericDate - b.numericDate);
+  }, [entries, journeyTimeRange, journeyCustomRange]);
+
+  const latestJourneyScan = useMemo<JourneyScanPoint | null>(() => {
+    if (journeyPoints.length === 0) return null;
+    return journeyPoints[journeyPoints.length - 1];
+  }, [journeyPoints]);
+
+  const latestJourneyTier = useMemo<HealthScoreTier | null>(() => {
+    if (!latestJourneyScan) return null;
+    return getHealthScoreTier(latestJourneyScan.healthScore);
+  }, [latestJourneyScan]);
+
   return {
     entries,
     filteredEntries,
@@ -156,6 +259,14 @@ export function useHistory() {
     filters,
     isFilterSheetVisible,
     selectedEntryId,
+    // Journey state
+    isJourneyVisible,
+    journeyTimeRange,
+    journeyCustomRange,
+    journeyPoints,
+    latestJourneyScan,
+    latestJourneyTier,
+    selectedGraphPointId,
     isLoading: historyQuery.isLoading,
     isRefreshing: historyQuery.isRefetching && !historyQuery.isLoading,
     isFetchingNextPage: historyQuery.isFetchingNextPage,
@@ -179,6 +290,11 @@ export function useHistory() {
       refresh,
       loadNextPage,
       openEntry: () => undefined,
+      // Journey actions
+      toggleJourneyVisibility,
+      setJourneyTimeRange,
+      setJourneyCustomRange,
+      setSelectedGraphPointId,
     },
   };
 }

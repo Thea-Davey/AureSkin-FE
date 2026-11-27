@@ -170,7 +170,7 @@ export function useScanCamera(): UseScanCameraReturn {
       const result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ['images'],
         allowsEditing: true,
-        quality: 0.85,
+        quality: 1.0,
       });
 
       if (!result.canceled && result.assets && result.assets.length > 0) {
@@ -256,7 +256,7 @@ export function useScanCamera(): UseScanCameraReturn {
       if (!isMockEnabled('scan') && Platform.OS !== 'web' && cameraRef.current) {
         try {
           const photo = await cameraRef.current.takePictureAsync({
-            quality: 0.85,
+            quality: 1.0,
             skipProcessing: false,
           });
           if (photo?.uri) {

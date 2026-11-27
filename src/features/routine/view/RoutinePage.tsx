@@ -18,6 +18,7 @@ import { DiscardRoutineDialog } from './components/DiscardRoutineDialog';
 import { NewSkinAnalysisDetectedDialog } from './components/NewSkinAnalysisDetectedDialog';
 import { PopUpOptionPanel } from './components/PopUpOptionPanel';
 import { PopUpSwapProductPanel } from './components/PopUpSwapProductPanel';
+import { PopUpRoutineGenerationLoading } from './components/PopUpRoutineGenerationLoading';
 import { S1EmptyRoutine } from './containers/s1_EmptyRoutine';
 import { S2RoutineSteps } from './containers/s2_RoutineSteps';
 
@@ -67,7 +68,7 @@ export function RoutinePage() {
       ) : (
         <ScrollView
           className="flex-1"
-          contentContainerClassName="gap-4 px-4 pb-28 pt-4"
+          contentContainerClassName="gap-4 px-4 pb-28 pt-0"
           showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
@@ -121,6 +122,9 @@ export function RoutinePage() {
         onGenerateNewRoutine={routineState.openDeleteRoutineDialog}
         onDeleteCurrentRoutine={routineState.openDeleteCurrentRoutineDialog}
       />
+
+      {/* Routine Generation Loading Pop-up */}
+      <PopUpRoutineGenerationLoading visible={routineState.isGenerating} />
 
       {/* 1. Generate / Replace Routine Confirmation Dialog (Image 7) */}
       <DeleteRoutineDialog

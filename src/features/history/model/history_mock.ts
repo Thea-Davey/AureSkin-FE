@@ -8,6 +8,7 @@ export const MOCK_HISTORY_ENTRIES: HistoryEntry[] = [
     health_score: 88,
     skin_type: 'Combination',
     conditions: ['Skin Redness'],
+    shot_type: 'triple',
   },
   {
     id: 'mock-history-002',
@@ -16,6 +17,7 @@ export const MOCK_HISTORY_ENTRIES: HistoryEntry[] = [
     health_score: 76,
     skin_type: 'Oily',
     conditions: ['Acne', 'Enlarged Pores'],
+    shot_type: 'single',
   },
   {
     id: 'mock-history-003',
@@ -24,6 +26,7 @@ export const MOCK_HISTORY_ENTRIES: HistoryEntry[] = [
     health_score: 93,
     skin_type: 'Normal',
     conditions: [],
+    shot_type: 'triple',
   },
   {
     id: 'mock-history-004',
@@ -32,6 +35,7 @@ export const MOCK_HISTORY_ENTRIES: HistoryEntry[] = [
     health_score: 69,
     skin_type: 'Dry',
     conditions: ['Dryness', 'Uneven Tone'],
+    shot_type: 'single',
   },
   {
     id: 'mock-history-005',
@@ -40,6 +44,7 @@ export const MOCK_HISTORY_ENTRIES: HistoryEntry[] = [
     health_score: 82,
     skin_type: 'Sensitive',
     conditions: ['Skin Redness'],
+    shot_type: 'triple',
   },
   {
     id: 'mock-history-006',
@@ -48,6 +53,7 @@ export const MOCK_HISTORY_ENTRIES: HistoryEntry[] = [
     health_score: 74,
     skin_type: 'Combination',
     conditions: ['Inflammatory Acne', 'Dark Spots'],
+    shot_type: 'single',
   },
   {
     id: 'mock-history-007',
@@ -56,6 +62,7 @@ export const MOCK_HISTORY_ENTRIES: HistoryEntry[] = [
     health_score: 91,
     skin_type: 'Normal',
     conditions: [],
+    shot_type: 'single',
   },
   {
     id: 'mock-history-008',
@@ -64,6 +71,7 @@ export const MOCK_HISTORY_ENTRIES: HistoryEntry[] = [
     health_score: 67,
     skin_type: 'Dry',
     conditions: ['Dryness', 'Skin Redness'],
+    shot_type: 'triple',
   },
 ];
 

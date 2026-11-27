@@ -31,12 +31,31 @@ const LEGACY_V1_KEYS = [
 
 export const CURRENT_CATALOG_VERSION = 2;
 
+export const HIDDEN_ARTICLE_IDS = new Set([
+  '5f90dc32-2a19-4bfb-996f-b1108215a85e',
+  'f83fcc09-b01d-4552-ba8c-5ebca7a654a4',
+  '5f90dc32-2a19-4bfb-996f-b1108215a8',
+  'f83fcc09-b01d-4552-ba8c-5ebca7a65',
+]);
+
 const LEGACY_MOCK_ARTICLE_IDS = new Set([
   '5f90dc32-2a19-4bfb-996f-b1108215a8',
   '6ea71df2-90e5-4dba-88fa-fce37f76cc',
   'a44c464e-81f4-4008-b20c-7f97fe632',
   'f83fcc09-b01d-4552-ba8c-5ebca7a65',
 ]);
+
+/**
+ * Checks whether an article ID should be visible in the frontend.
+ * Filters out articles whose external links do not load or have been superseded.
+ */
+export function isArticleVisible(id?: string | null): boolean {
+  if (!id) return false;
+  const lower = id.toLowerCase();
+  if (HIDDEN_ARTICLE_IDS.has(lower)) return false;
+  if (lower.startsWith('5f90dc32') || lower.startsWith('f83fcc09')) return false;
+  return true;
+}
 
 /**
  * Checks if an item ID corresponds to legacy mock fixtures
@@ -49,7 +68,8 @@ export function isMockCatalogItemId(id?: string | null): boolean {
     lower.startsWith('ingredient-') ||
     lower.startsWith('product-') ||
     lower.startsWith('mock-') ||
-    LEGACY_MOCK_ARTICLE_IDS.has(lower)
+    LEGACY_MOCK_ARTICLE_IDS.has(lower) ||
+    !isArticleVisible(lower)
   );
 }
 
@@ -150,7 +170,8 @@ export async function getCachedArticles(): Promise<Article[] | null> {
 
 export async function saveCachedArticles(items: Article[]): Promise<void> {
   try {
-    await AsyncStorage.setItem(STORAGE_KEYS.CATALOG_ARTICLES, JSON.stringify(items));
+    const cleanItems = items.filter((item) => isArticleVisible(item?.id));
+    await AsyncStorage.setItem(STORAGE_KEYS.CATALOG_ARTICLES, JSON.stringify(cleanItems));
   } catch (err) {
     console.warn('[CatalogStorage] Error writing articles to disk:', err);
   }

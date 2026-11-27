@@ -6,10 +6,17 @@ import { SearchBar } from '@/shared/components/SearchBar';
 import { Button } from '@/shared/components/Button';
 import { Search, SlidersHorizontal } from 'lucide-react-native';
 import { ActivityIndicator, FlatList, Pressable, RefreshControl, Text, View } from 'react-native';
-import { HistoryEntry, HistoryFilters } from '../../model/history_types';
+import {
+  CustomDateRange,
+  HistoryEntry,
+  HistoryFilters,
+  JourneyScanPoint,
+  JourneyTimeRange,
+} from '../../model/history_types';
 import { PopUpHistoryFilterPanel } from '../components/PopUpHistoryFilterPanel';
 import { PopUpScanActionPanel } from '../components/PopUpScanActionPanel';
 import { HistoryListItem } from '../components/HistoryListItem';
+import { SkinHealthJourneyCard } from '../components/SkinHealthJourneyCard';
 
 interface HistoryListProps {
   entries: HistoryEntry[];
@@ -25,6 +32,17 @@ interface HistoryListProps {
   deletingEntryId: string | null;
   error: string | null;
   deleteError: string | null;
+  // Journey props
+  isJourneyVisible: boolean;
+  journeyTimeRange: JourneyTimeRange;
+  journeyCustomRange: CustomDateRange;
+  journeyPoints: JourneyScanPoint[];
+  latestJourneyScan: JourneyScanPoint | null;
+  selectedGraphPointId: string | null;
+  onToggleJourney: (value: boolean) => void;
+  onSelectJourneyRange: (range: JourneyTimeRange) => void;
+  onSelectJourneyCustomRange: (custom: CustomDateRange) => void;
+  onSelectGraphPoint: (id: string | null) => void;
   onSearchChange: (query: string) => void;
   onOpenFilters: () => void;
   onCloseFilters: () => void;
@@ -163,6 +181,23 @@ export function S1HistoryList(props: HistoryListProps) {
           data={props.filteredEntries}
           keyExtractor={(item) => item.id}
           renderItem={renderItem}
+          ListHeaderComponent={
+            props.entries.length > 0 ? (
+              <SkinHealthJourneyCard
+                isToggledOn={props.isJourneyVisible}
+                onToggle={props.onToggleJourney}
+                timeRange={props.journeyTimeRange}
+                onSelectRange={props.onSelectJourneyRange}
+                customRange={props.journeyCustomRange}
+                onSelectCustomRange={props.onSelectJourneyCustomRange}
+                points={props.journeyPoints}
+                latestScan={props.latestJourneyScan}
+                selectedPointId={props.selectedGraphPointId}
+                onSelectPoint={props.onSelectGraphPoint}
+                isLoading={props.isLoading}
+              />
+            ) : undefined
+          }
           contentContainerClassName="grow px-4 pb-28 pt-1"
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"

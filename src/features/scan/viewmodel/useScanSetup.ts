@@ -127,7 +127,7 @@ export function useScanSetup() {
       const result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ImagePicker.MediaTypeOptions.Images,
         allowsMultipleSelection: shotType === 'triple',
-        quality: 0.85,
+        quality: 1.0,
       });
 
       if (result.canceled || !result.assets || result.assets.length === 0) {

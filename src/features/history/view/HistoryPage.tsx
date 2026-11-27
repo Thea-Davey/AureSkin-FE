@@ -18,6 +18,16 @@ export function HistoryPage() {
           filteredEntries={history.filteredEntries}
           searchQuery={history.searchQuery}
           filters={history.filters}
+          isJourneyVisible={history.isJourneyVisible}
+          journeyTimeRange={history.journeyTimeRange}
+          journeyCustomRange={history.journeyCustomRange}
+          journeyPoints={history.journeyPoints}
+          latestJourneyScan={history.latestJourneyScan}
+          selectedGraphPointId={history.selectedGraphPointId}
+          onToggleJourney={history.actions.toggleJourneyVisibility}
+          onSelectJourneyRange={history.actions.setJourneyTimeRange}
+          onSelectJourneyCustomRange={history.actions.setJourneyCustomRange}
+          onSelectGraphPoint={history.actions.setSelectedGraphPointId}
           isLoading={history.isLoading}
           isRefreshing={history.isRefreshing}
           isFetchingNextPage={history.isFetchingNextPage}

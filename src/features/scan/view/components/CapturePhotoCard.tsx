@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, Pressable, Image, Modal, ImageSourcePropType } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { RotateCw, Eye, X } from 'lucide-react-native';
 import { theme } from '@/shared/theme';
 import { Card } from '@/shared/components/Card';
@@ -42,6 +43,7 @@ export const CapturePhotoCard: React.FC<CapturePhotoCardProps> = ({
   onRetakeAll,
   onClearAll,
 }) => {
+  const insets = useSafeAreaInsets();
   const [selectedPreview, setSelectedPreview] = useState<{ uri: string; label: string } | null>(null);
 
   const isTriple = shotType === 'triple';
@@ -90,7 +92,12 @@ export const CapturePhotoCard: React.FC<CapturePhotoCardProps> = ({
             className="flex-1 min-w-0 h-36 rounded-card bg-neutral-offwhite border border-border overflow-hidden items-center justify-center relative"
           >
             {hasLeft ? (
-              <>
+              <Pressable
+                onPress={() => setSelectedPreview({ uri: safePhotos.left!, label: 'Left Profile' })}
+                accessibilityRole="button"
+                accessibilityLabel="View left photo full size"
+                className="w-full h-full relative"
+              >
                 <Image
                   source={{ uri: safePhotos.left! }}
                   className="w-full h-full"
@@ -112,13 +119,14 @@ export const CapturePhotoCard: React.FC<CapturePhotoCardProps> = ({
                 <View style={{ position: 'absolute', bottom: 8, right: 8, zIndex: 10 }}>
                   <Pressable
                     onPress={() => onRetakePhoto('left')}
+                    accessibilityRole="button"
                     accessibilityLabel="Retake left photo"
                     className="w-7 h-7 rounded-full bg-black/60 items-center justify-center active:opacity-80"
                   >
                     <RotateCw size={14} color={theme.colors.card} strokeWidth={2.2} />
                   </Pressable>
                 </View>
-              </>
+              </Pressable>
             ) : (
               <Pressable
                 onPress={() => onRetakePhoto('left')}
@@ -128,11 +136,11 @@ export const CapturePhotoCard: React.FC<CapturePhotoCardProps> = ({
               >
                 <Image
                   source={LEFT_FACE_SCAN}
-                  style={{ width: 62, height: 62 }}
+                  style={{ width: 62, height: 62, opacity: 0.38 }}
                   resizeMode="contain"
                   accessibilityLabel="Left face scan guide"
                 />
-                <Text className="mt-1 text-caption font-sans-medium text-text">
+                <Text className="mt-1 text-caption font-sans-medium text-muted">
                   Left
                 </Text>
               </Pressable>
@@ -145,7 +153,12 @@ export const CapturePhotoCard: React.FC<CapturePhotoCardProps> = ({
             className="flex-1 min-w-0 h-36 rounded-card bg-neutral-offwhite border border-border overflow-hidden items-center justify-center relative"
           >
             {hasFront ? (
-              <>
+              <Pressable
+                onPress={() => setSelectedPreview({ uri: safePhotos.front!, label: 'Frontal Profile' })}
+                accessibilityRole="button"
+                accessibilityLabel="View front photo full size"
+                className="w-full h-full relative"
+              >
                 <Image
                   source={{ uri: safePhotos.front! }}
                   className="w-full h-full"
@@ -174,7 +187,7 @@ export const CapturePhotoCard: React.FC<CapturePhotoCardProps> = ({
                     <RotateCw size={14} color={theme.colors.card} strokeWidth={2.2} />
                   </Pressable>
                 </View>
-              </>
+              </Pressable>
             ) : (
               <Pressable
                 onPress={() => onRetakePhoto('front')}
@@ -184,11 +197,11 @@ export const CapturePhotoCard: React.FC<CapturePhotoCardProps> = ({
               >
                 <Image
                   source={FRONT_FACE_SCAN}
-                  style={{ width: 62, height: 62 }}
+                  style={{ width: 62, height: 62, opacity: 0.38 }}
                   resizeMode="contain"
                   accessibilityLabel="Front face scan guide"
                 />
-                <Text className="mt-1 text-caption font-sans-medium text-text">
+                <Text className="mt-1 text-caption font-sans-medium text-muted">
                   Front
                 </Text>
               </Pressable>
@@ -201,7 +214,12 @@ export const CapturePhotoCard: React.FC<CapturePhotoCardProps> = ({
             className="flex-1 min-w-0 h-36 rounded-card bg-neutral-offwhite border border-border overflow-hidden items-center justify-center relative"
           >
             {hasRight ? (
-              <>
+              <Pressable
+                onPress={() => setSelectedPreview({ uri: safePhotos.right!, label: 'Right Profile' })}
+                accessibilityRole="button"
+                accessibilityLabel="View right photo full size"
+                className="w-full h-full relative"
+              >
                 <Image
                   source={{ uri: safePhotos.right! }}
                   className="w-full h-full"
@@ -230,7 +248,7 @@ export const CapturePhotoCard: React.FC<CapturePhotoCardProps> = ({
                     <RotateCw size={14} color={theme.colors.card} strokeWidth={2.2} />
                   </Pressable>
                 </View>
-              </>
+              </Pressable>
             ) : (
               <Pressable
                 onPress={() => onRetakePhoto('right')}
@@ -240,11 +258,11 @@ export const CapturePhotoCard: React.FC<CapturePhotoCardProps> = ({
               >
                 <Image
                   source={RIGHT_FACE_SCAN}
-                  style={{ width: 62, height: 62 }}
+                  style={{ width: 62, height: 62, opacity: 0.38 }}
                   resizeMode="contain"
                   accessibilityLabel="Right face scan guide"
                 />
-                <Text className="mt-1 text-caption font-sans-medium text-text">
+                <Text className="mt-1 text-caption font-sans-medium text-muted">
                   Right
                 </Text>
               </Pressable>
@@ -255,7 +273,12 @@ export const CapturePhotoCard: React.FC<CapturePhotoCardProps> = ({
         /* Single Shot: 1 Column */
         <View className="h-44 rounded-card bg-neutral-offwhite border border-border overflow-hidden items-center justify-center relative">
           {hasFront ? (
-            <>
+            <Pressable
+              onPress={() => setSelectedPreview({ uri: safePhotos.front!, label: 'Frontal Selfie' })}
+              accessibilityRole="button"
+              accessibilityLabel="View frontal selfie full size"
+              className="w-full h-full relative"
+            >
               <Image
                 source={{ uri: safePhotos.front! }}
                 className="w-full h-full"
@@ -284,7 +307,7 @@ export const CapturePhotoCard: React.FC<CapturePhotoCardProps> = ({
                   <RotateCw size={16} color={theme.colors.card} strokeWidth={2.2} />
                 </Pressable>
               </View>
-            </>
+            </Pressable>
           ) : (
             <Pressable
               onPress={() => onRetakePhoto('front')}
@@ -294,11 +317,11 @@ export const CapturePhotoCard: React.FC<CapturePhotoCardProps> = ({
             >
               <Image
                 source={FRONT_FACE_SCAN}
-                style={{ width: 88, height: 88 }}
+                style={{ width: 88, height: 88, opacity: 0.38 }}
                 resizeMode="contain"
                 accessibilityLabel="Frontal selfie scan guide"
               />
-              <Text className="mt-2 text-caption font-sans-medium text-text">
+              <Text className="mt-2 text-caption font-sans-medium text-muted">
                 Frontal Selfie
               </Text>
             </Pressable>
@@ -364,9 +387,12 @@ export const CapturePhotoCard: React.FC<CapturePhotoCardProps> = ({
         onRequestClose={() => setSelectedPreview(null)}
         statusBarTranslucent
       >
-        <View className="flex-1 bg-black/95 items-center justify-center relative px-4">
+        <View className="flex-1 bg-black/95 items-center justify-center relative">
           {/* Top Bar with Title and Close Button */}
-          <View className="w-full flex-row items-center justify-between absolute top-14 left-0 right-0 px-6 z-20">
+          <View
+            style={{ top: Math.max(16, insets.top + 8) }}
+            className="w-full flex-row items-center justify-between absolute left-0 right-0 px-5 z-20"
+          >
             <Text className="text-body font-sans-bold text-neutral-white">
               {selectedPreview?.label || 'Photo Preview'}
             </Text>
@@ -384,7 +410,7 @@ export const CapturePhotoCard: React.FC<CapturePhotoCardProps> = ({
           {selectedPreview?.uri ? (
             <Image
               source={{ uri: selectedPreview.uri }}
-              className="w-full h-[75%] rounded-card"
+              className="w-full h-[75%] px-4 rounded-card"
               resizeMode="contain"
             />
           ) : null}

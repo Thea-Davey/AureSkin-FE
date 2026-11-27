@@ -1,5 +1,6 @@
 import { api } from '../../../shared/services/api';
 import { isMockEnabled } from '@/shared/config/mockConfig';
+import { toCanonicalCategory } from '../../../shared/utils/productCategory';
 import {
   MOCK_ACTIVE_ROUTINE,
   MOCK_CURRENT_ROUTINE,
@@ -221,9 +222,13 @@ export async function fetchProductOptions({
   if (isMockEnabled('routine')) {
     const normalizedQuery = query.trim().toLocaleLowerCase();
     const normalizedCategory = category.trim().toLocaleLowerCase();
+    const targetCanonical = toCanonicalCategory(category);
     const filtered = MOCK_PRODUCT_OPTIONS.filter((product) => {
       const matchesQuery = `${product.name} ${product.brand} ${product.category}`.toLocaleLowerCase().includes(normalizedQuery);
-      const matchesCategory = !normalizedCategory || product.category.toLocaleLowerCase() === normalizedCategory;
+      const matchesCategory =
+        !category ||
+        toCanonicalCategory(product.category) === targetCanonical ||
+        product.category.toLocaleLowerCase() === normalizedCategory;
       return matchesQuery && matchesCategory;
     });
     const items = filtered.slice(offset, offset + limit);

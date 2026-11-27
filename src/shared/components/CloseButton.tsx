@@ -11,11 +11,14 @@ export interface CloseButtonProps {
   iconColor?: string;
   accessibilityLabel?: string;
   disabled?: boolean;
+  variant?: 'translucent' | 'primary';
 }
 
 /**
  * Global shared CloseButton component.
- * Renders an accessible floating circular translucent close button for modals, sheets, and pages.
+ * Renders an accessible floating circular close button for modals, sheets, and pages.
+ * - 'translucent' (default): bg-white/20 for placement over primary headers
+ * - 'primary': solid theme.colors.primary circle for placement over light backgrounds/photos
  */
 export function CloseButton({
   onPress,
@@ -25,7 +28,10 @@ export function CloseButton({
   iconColor,
   accessibilityLabel = 'Close',
   disabled = false,
+  variant = 'translucent',
 }: CloseButtonProps) {
+  const isPrimary = variant === 'primary';
+
   return (
     <Pressable
       accessibilityRole="button"
@@ -34,8 +40,13 @@ export function CloseButton({
       disabled={disabled}
       onPress={onPress}
       hitSlop={10}
-      style={style}
-      className={`h-10 w-10 items-center justify-center rounded-full bg-white/20 active:opacity-70 ${disabled ? 'opacity-50' : ''} ${className}`}
+      style={[
+        isPrimary ? { backgroundColor: theme.colors.primary } : undefined,
+        style,
+      ]}
+      className={`h-10 w-10 items-center justify-center rounded-full ${
+        isPrimary ? 'bg-primary' : 'bg-white/20'
+      } active:opacity-70 ${disabled ? 'opacity-50' : ''} ${className}`}
     >
       <X size={iconSize} color={iconColor ?? theme.colors.card} />
     </Pressable>

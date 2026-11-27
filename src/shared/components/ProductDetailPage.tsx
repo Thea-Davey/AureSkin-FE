@@ -10,7 +10,7 @@ import {
 import { Image } from 'expo-image';
 import { AlertCircle, AlertTriangle, Droplet, Star, X } from 'lucide-react-native';
 import Animated, { ZoomIn } from 'react-native-reanimated';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { theme } from '../theme';
@@ -134,6 +134,7 @@ function ProductDetailView({
   onIngredientPress,
   onDeleteProduct,
 }: InternalProductDetailViewProps) {
+  const insets = useSafeAreaInsets();
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const canShowDetail = !isLoading && !error && product;
 
@@ -145,20 +146,25 @@ function ProductDetailView({
   return (
     <Modal
       visible={visible}
+      transparent
       animationType="slide"
-      presentationStyle="pageSheet"
       onRequestClose={handleClose}
       onDismiss={onDismiss}
+      statusBarTranslucent
     >
       <View className="flex-1 bg-card relative">
-        {/* Floating Top-Right Close Button with Translucent Circle Container */}
-        <SafeAreaView edges={['top']} className="absolute top-2 right-4 z-30 bg-primary rounded-full mt-4">
+        {/* Floating Top-Right Close Button matching IngredientDetailPage height & design */}
+        <View
+          style={{ top: Math.max(12, insets.top + 12), right: 20 }}
+          className="absolute z-30"
+        >
           <CloseButton
+            variant="primary"
             onPress={handleClose}
-            iconSize={22}
+            iconSize={24}
             accessibilityLabel="Close product details"
           />
-        </SafeAreaView>
+        </View>
 
         {isLoading ? (
           <ProductDetailSkeleton />
@@ -197,12 +203,15 @@ function ProductDetailView({
               showsVerticalScrollIndicator={false}
             >
               {/* Packaging Hero Illustration */}
-              <View className="relative h-72 items-center justify-center bg-background p-6">
+              <View
+                style={{ paddingTop: Math.max(64, insets.top + 32) }}
+                className="relative min-h-[320px] items-center justify-center bg-background px-6 pb-6"
+              >
                 <Image
                   source={getProductCategoryImage(product.category)}
                   contentFit="contain"
                   transition={220}
-                  style={{ width: '100%', height: '100%' }}
+                  style={{ width: '100%', height: 210 }}
                   accessibilityLabel={`${product.name} ${formatCategory(product.category)} illustration`}
                 />
                 <View className="absolute bottom-4 right-5">
@@ -357,13 +366,12 @@ function ProductDetailView({
                           <Droplet size={13} color={theme.colors.secondary} fill={theme.colors.secondary} />
                         )}
                         <Text
-                          className={`flex-1 text-body-sm ${
-                            matchedWarning
-                              ? isHighRisk
-                                ? 'font-sans-semibold text-note-negative-title'
-                                : 'font-sans-semibold text-note-warning-title'
-                              : 'font-sans text-text'
-                          }`}
+                          className={`flex-1 text-body-sm ${matchedWarning
+                            ? isHighRisk
+                              ? 'font-sans-semibold text-note-negative-title'
+                              : 'font-sans-semibold text-note-warning-title'
+                            : 'font-sans text-text'
+                            }`}
                         >
                           {ingredient.name}
                         </Text>
@@ -424,20 +432,20 @@ function ProductDetailView({
                     ? product.avoid
                     : typeof product.who_should_avoid === 'string' && product.who_should_avoid.trim().length > 0
                       ? product.who_should_avoid
-                          .split(',')
-                          .map((s) => s.replace(/[\[\]'"]/g, '').trim())
-                          .filter((s) => {
-                            const lower = s.toLowerCase();
-                            return Boolean(s) && lower !== 'none' && lower !== 'n/a' && lower !== 'null';
-                          })
+                        .split(',')
+                        .map((s) => s.replace(/[\[\]'"]/g, '').trim())
+                        .filter((s) => {
+                          const lower = s.toLowerCase();
+                          return Boolean(s) && lower !== 'none' && lower !== 'n/a' && lower !== 'null';
+                        })
                       : [];
                 const rawCaution = (product.caution ?? '').trim();
                 const cautionStripped = rawCaution.replace(/[\[\]'",\s]/g, '');
                 const isRawArrayLiteral = rawCaution.startsWith('[') && rawCaution.endsWith(']');
                 const cautionText =
                   cautionStripped &&
-                  !isRawArrayLiteral &&
-                  !['none', 'n/a', 'null'].includes(rawCaution.toLowerCase())
+                    !isRawArrayLiteral &&
+                    !['none', 'n/a', 'null'].includes(rawCaution.toLowerCase())
                     ? rawCaution
                     : '';
                 if (rawAvoid.length === 0 && !cautionText) {

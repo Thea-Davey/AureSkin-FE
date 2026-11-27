@@ -40,16 +40,28 @@ export const MOCK_ROUTINE_STEPS: RoutineStep[] = [
 
 export const MOCK_ARTICLES: Article[] = [
   {
-    id: '5f90dc32-2a19-4bfb-996f-b1108215a8',
-    title: "The Beginner's Guide to Active Ingredients",
+    id: '8bbd02dc-b071-4ff7-9e38-fc3a1ad9d65e',
+    title: 'Skin Care Routine: A Step-by-Step Guide',
     summary:
-      'A breakdown of how Niacinamide, Hyaluronic Acid, Salicylic Acid, and Retinoids interact with your epidermal barrier.',
-    source: 'Healthline',
-    url: 'https://www.healthline.com/health/beauty-skin-care/active-ingredients',
+      'Dermatologist-backed guidance on keeping daily skincare simple and effective, focusing on the essential core steps: gentle cleansing, hydration, and daily sun protection.',
+    source: 'Cleveland Clinic',
+    url: 'https://health.clevelandclinic.org/what-products-do-i-actually-need-for-a-simple-everyday-skin-care-routine',
     image_url:
-      'https://images.unsplash.com/photo-1608248597359-54315264b306?auto=format&fit=crop&w=800&q=80',
-    category: 'Ingredients',
-    published_at: '2026-03-01',
+      'https://assets.clevelandclinic.org/transform/LargeFeatureImage/67132464-ecd2-402e-a5d5-debe0ce6766d/skincare-1007731640',
+    category: 'Routine',
+    published_at: '2026-05-15',
+  },
+  {
+    id: '2996e9ff-a69b-44e9-94dd-639529c2ca3f',
+    title: 'What Is My Skin Type and Why Does It Matter?',
+    summary:
+      'A clinical breakdown of different skin types—oily, dry, combination, sensitive, and normal—and how identifying your skin characteristics helps you select safe and compatible products.',
+    source: 'Cleveland Clinic',
+    url: 'https://health.clevelandclinic.org/understanding-skin-types',
+    image_url:
+      'https://assets.clevelandclinic.org/transform/LargeFeatureImage/2d585ba8-9e8c-4033-9c44-4c31e4f62779/skin-type-indentify-2045523388v',
+    category: 'Skin Types',
+    published_at: '2026-05-18',
   },
   {
     id: '6ea71df2-90e5-4dba-88fa-fce37f76cc',
@@ -74,18 +86,6 @@ export const MOCK_ARTICLES: Article[] = [
       'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80',
     category: 'Essentials',
     published_at: '2026-01-15',
-  },
-  {
-    id: 'f83fcc09-b01d-4552-ba8c-5ebca7a65',
-    title: 'Understanding Skin Types: Dry, Oily, Combination, & Sensitive',
-    summary:
-      'Learn how sebum production and hydration levels determine your skin type, and how to tailor your daily morning and evening regimen.',
-    source: 'Cleveland Clinic',
-    url: 'https://health.clevelandclinic.org/how-to-determine-your-skin-type',
-    image_url:
-      'https://images.unsplash.com/photo-1512290900672-1f55b9a89684?auto=format&fit=crop&w=800&q=80',
-    category: 'Skin Types',
-    published_at: '2026-02-10',
   },
 ];
 

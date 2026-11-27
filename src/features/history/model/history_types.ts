@@ -63,3 +63,22 @@ export interface HistoryFilters {
   skinTypes: string[];
   conditions: string[];
 }
+
+export type JourneyTimeRange = 'week' | 'month' | 'year' | 'custom';
+
+export interface JourneyScanPoint {
+  id: string;
+  date: string;
+  formattedDate: string;
+  numericDate: number;
+  healthScore: number;
+  skinType: string | null;
+  conditions: string[];
+  day?: string;
+  month?: string;
+}
+
+export interface CustomDateRange {
+  startDate: string | null;
+  endDate: string | null;
+}

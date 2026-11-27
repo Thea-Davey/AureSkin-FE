@@ -55,7 +55,10 @@ export function PopUpSwapProductPanel({
   const lastProductsRef = useRef(products);
 
   if (visible && stepName) {
-    lastStepNameRef.current = stepName;
+    if (lastStepNameRef.current !== stepName) {
+      lastStepNameRef.current = stepName;
+      lastProductsRef.current = [];
+    }
   }
   if (visible && currentProductId !== undefined) {
     lastProductIdRef.current = currentProductId;
@@ -73,9 +76,9 @@ export function PopUpSwapProductPanel({
   const activeProducts =
     visible && products && products.length > 0
       ? products
-      : lastProductsRef.current.length > 0
+      : lastProductsRef.current.length > 0 && lastStepNameRef.current === stepName
         ? lastProductsRef.current
-        : products;
+        : (products ?? []);
 
   useEffect(() => {
     if (visible) {
